@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laporan Praktikum</title>
+    <style>
+        :root {
+            --bg: #f5f7fa;
+            --card: #ffffff;
+            --primary: #4f46e5;
+            --secondary: #6366f1;
+            --text: #1f2937;
+        }
+
+        body {
+            font-family: "Poppins", Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: var(--bg);
+            color: var(--text);
+            transition: all 0.4s ease;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: var(--card);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 32px;
+            text-align: center;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        h3 {
+            cursor: pointer;
+            padding: 10px;
+            background: #eef2ff;
+            border-left: 5px solid var(--primary);
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        h3:hover {
+            background: #e0e7ff;
+            transform: translateX(4px);
+        }
+
+        p {
+            padding: 10px 15px;
+            background: #fafafa;
+            border-radius: 8px;
+            margin-top: 5px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.05);
+            transition: 0.3s ease;
+            text-align: justify;
+        }
+
+        .hidden { display: none; }
+
+        /* Mode Berantakan */
+        .messy {
+            background: #ff0099 !important;
+            color: yellow !important;
+            font-size: 20px;
+            letter-spacing: 2px;
+            rotate: 1deg;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: var(--primary);
+            color: white;
+            font-size: 14px;
+            margin-bottom: 20px;
+            transition: 0.3s ease;
+        }
+        button:hover {
+            background: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        /* Responsive Grid */
+        .grid-box {
+            display: grid;
+            gap: 20px;
+        }
+
+        @media (min-width: 1024px) {
+            .grid-box {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .grid-item {
+            background: #eef2ff;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s ease;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Mobile Tweaks */
+        @media (max-width: 600px) {
+            body { font-size: 17px; }
+            button { width: 100%; font-size: 16px; }
+            h1 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="mainContainer">
+        <h1>LAPORAN PRAKTIKUM</h1>
+        <h2>Nuruliah Rifky | 202431075</h2>
+
+        <button id="modeSwitch">Mode Berantakan</button>
+
+        <h3 class="toggle">a. Mengapa menggunakan CSS dan JavaScript dalam pemrograman web modern?</h3>
+        <p class="content"> CSS mengatur tampilan visual agar website terlihat rapi, konsisten, dan responsif. JavaScript menambahkan interaktivitas dengan membuat elemen seperti tombol, menu, atau slider bekerja secara dinamis. 
+                            Singkatnya, CSS mengatur tampilan, sementara JavaScript mengatur perilaku, sehingga keduanya menciptakan web yang modern dan interaktif.</p>
+
+        <h3 class="toggle">b. Jelaskan konsep dan tujuan utama dari Responsive Web Design (RWD)!</h3>
+        <p class="content"> Responsive Web Design (RWD) adalah cara membuat website yang otomatis menyesuaikan tampilan di berbagai ukuran layar. 
+                            Tujuan utama dari RWD agar website tetap nyaman digunakan di semua perangkat, lebih mudah diakses, mendukung SEO, dan lebih efisien karena hanya perlu satu desain untuk semua layar.</p>
+
+        <h3 class="toggle">c. Bagaimana kombinasi CSS, JavaScript, dan prinsip RWD dapat menghasilkan tampilan web yang interaktif sekaligus adaptif? Jelaskan bagaimana ketiganya saling melengkapi!</h3>
+        <p class="content">CSS mengatur tampilan, JavaScript memberi interaktivitas, dan RWD (Responsive Web Design) memastikan layout menyesuaikan ukuran layar. 
+                           Ketiganya saling melengkapi karena CSS membentuk gaya, JavaScript mengubah perilaku secara dinamis, dan RWD memastikan semua elemen tetap nyaman digunakan di perangkat apa pun, sehingga web menjadi menarik, interaktif, dan adaptif.</p>
+
+        <div class="grid-box">
+            <div class="grid-item">Contoh Elemen Kiri</div>
+            <div class="grid-item">Contoh Elemen Kanan</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        const toggles = document.querySelectorAll('.toggle');
+        const container = document.getElementById('mainContainer');
+        const modeBtn = document.getElementById('modeSwitch');
+        let messy = false;
+
+        // Animasi fade in saat membuka konten
+        toggles.forEach(t => {
+            t.addEventListener('click', () => {
+                const confirmHide = confirm("Sembunyikan konten?");
+                if (confirmHide) {
+                    const content = t.nextElementSibling;
+                    content.classList.toggle('hidden');
+                }
+            });
+        });
+
+        // Mode Berantakan
+        modeBtn.addEventListener('click', () => {
+            Swal.fire({
+                title: 'Ubah Mode Tampilan?',
+                text: messy ? 'Kembali ke mode rapi?' : 'Aktifkan mode berantakan?',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Ya',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    messy = !messy;
+                    if (messy) {
+                        container.classList.add('messy');
+                        modeBtn.textContent = 'Kembalikan ke Mode Rapi';
+                    } else {
+                        container.classList.remove('messy');
+                        modeBtn.textContent = 'Mode Berantakan';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
